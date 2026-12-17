@@ -8,32 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace escalateGovernanceDecision {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    decidedAt: {
-      displayName: 'DecidedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    decisionId: {
-      displayName: 'DecisionId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    decisionType: {
-      displayName: 'DecisionType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,23 +53,35 @@ export namespace escalateGovernanceDecision {
       nullable: false;
       type: 'string';
     };
-    governorVersion: {
-      displayName: 'GovernorVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresApproval: {
-      displayName: 'RequiresApproval';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,16 @@ export namespace escalateGovernanceDecision {
   };
 
   /**
-   * Escalates a governance decision to human review when hard constraints are violated.
+   * Confirm ISCO-9613 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly decisionId: ActionParam.PrimitiveType<'string'>;
-
-    readonly decisionType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +115,15 @@ export namespace escalateGovernanceDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorVersion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requiresApproval: ActionParam.PrimitiveType<'boolean'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace escalateGovernanceDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Escalates a governance decision to human review when hard constraints are violated.
+     * Confirm ISCO-9613 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: escalateGovernanceDecision.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<escalateGovernanceDecision.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Escalates a governance decision to human review when hard constraints are violated.
+ * Confirm ISCO-9613 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
- * @param {ActionParam.PrimitiveType<"string">} decisionId
- * @param {ActionParam.PrimitiveType<"string">} decisionType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorVersion]
- * @param {ActionParam.PrimitiveType<"string">} rationale
- * @param {ActionParam.PrimitiveType<"boolean">} requiresApproval
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface escalateGovernanceDecision extends ActionDefinition<escalateGovernanceDecision.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'escalateGovernanceDecision';
-    description: 'Escalates a governance decision to human review when hard constraints are violated.';
-    displayName: 'Escalate Governance Decision';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-9613 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      GovernanceDecision: {
+      Isco9613SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: escalateGovernanceDecision.ParamsDefinition;
-    rid: 'ri.action.escalate-governance-decision';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'escalate-governance-decision';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: escalateGovernanceDecision.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'escalateGovernanceDecision';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'escalate-governance-decision';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const escalateGovernanceDecision: escalateGovernanceDecision = {
-  apiName: 'escalateGovernanceDecision',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'escalate-governance-decision',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

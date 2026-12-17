@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewMember } from './CrewMember.js';
-import type { CleaningEquipment } from './CleaningEquipment.js';
-import type { GovernanceDecision } from './GovernanceDecision.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isco9613ConceptNode } from './Isco9613ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SweepingRoute {
+export namespace Isco9613CrosswalkEdge {
   export type PropertyKeys =
-    | 'coverageArea'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'estimatedDurationMinutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModifiedAt'
-    | 'orderId'
-    | 'routeId'
-    | 'routeName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crewMembers: CrewMember.ObjectSet;
-    readonly equipment: CleaningEquipment.ObjectSet;
-    readonly governanceDecision: $SingleLinkAccessor<GovernanceDecision>;
-    readonly supplyOrders: $SingleLinkAccessor<SupplyOrder>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9613ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageArea'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageArea: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +58,15 @@ export namespace SweepingRoute {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedDurationMinutes'
-     */
-    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -88,33 +82,33 @@ export namespace SweepingRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly routeId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly routeName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,35 +124,35 @@ export namespace SweepingRoute {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SweepingRoute, SweepingRoute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9613CrosswalkEdge, Isco9613CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SweepingRoute.Props = keyof SweepingRoute.Props,
-  > = $Osdk.Instance<SweepingRoute, OPTIONS, K>;
+    K extends keyof Isco9613CrosswalkEdge.Props = keyof Isco9613CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9613CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SweepingRoute.Props = keyof SweepingRoute.Props,
+    K extends keyof Isco9613CrosswalkEdge.Props = keyof Isco9613CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SweepingRoute extends $ObjectTypeDefinition {
+export interface Isco9613CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SweepingRoute';
-  primaryKeyApiName: 'routeId';
+  apiName: 'Isco9613CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SweepingRoute.ObjectSet;
-    props: SweepingRoute.Props;
-    linksType: SweepingRoute.Links;
-    strictProps: SweepingRoute.StrictProps;
-    requiredProps: 'routeId';
-    apiName: 'SweepingRoute';
-    description: 'A scheduled street or site cleaning route managed by the scheduling actor.';
-    displayName: 'Sweeping Route';
+    objectSet: Isco9613CrosswalkEdge.ObjectSet;
+    props: Isco9613CrosswalkEdge.Props;
+    linksType: Isco9613CrosswalkEdge.Links;
+    strictProps: Isco9613CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9613CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9613 concepts to external registries.';
+    displayName: 'ISCO-9613 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -166,27 +160,30 @@ export interface SweepingRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<CrewMember, true>;
-      equipment: $ObjectMetadata.Link<CleaningEquipment, true>;
-      governanceDecision: $ObjectMetadata.Link<GovernanceDecision, false>;
-      supplyOrders: $ObjectMetadata.Link<SupplyOrder, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9613ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageArea'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageArea: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +193,15 @@ export interface SweepingRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedDurationMinutes'
-       */
-      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,33 +217,33 @@ export interface SweepingRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'TargetConceptCode'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteName'
+       *   display name: 'TargetSchemeCode'
        */
-      routeName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -266,21 +257,21 @@ export interface SweepingRoute extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SweepingRoute';
+    rid: 'ri.Isco9613CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SweepingRoute = {
+export const Isco9613CrosswalkEdge = {
   type: 'object',
-  apiName: 'SweepingRoute',
+  apiName: 'Isco9613CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SweepingRoute',
+    rid: 'ri.Isco9613CrosswalkEdge',
   },
-} satisfies SweepingRoute & { internalDoNotUseMetadata: { rid: string } } as SweepingRoute;
+} satisfies Isco9613CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9613CrosswalkEdge;
