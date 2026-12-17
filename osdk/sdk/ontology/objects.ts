@@ -1,5 +1,6 @@
-export { CleaningEquipment } from './objects/CleaningEquipment.js';
-export { CrewMember } from './objects/CrewMember.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { SupplyOrder } from './objects/SupplyOrder.js';
-export { SweepingRoute } from './objects/SweepingRoute.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco9613ConceptNode } from './objects/Isco9613ConceptNode.js';
+export { Isco9613CrosswalkEdge } from './objects/Isco9613CrosswalkEdge.js';
+export { Isco9613Receipt } from './objects/Isco9613Receipt.js';
+export { Isco9613SchemeEntry } from './objects/Isco9613SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
